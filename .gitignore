@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.venv/
+dist/
+build/
+*.session
+logs/
+.env

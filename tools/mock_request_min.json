@@ -1,0 +1,8 @@
+{
+  "request_id": "min1",
+  "schema_version": "min_json",
+  "payload": {
+    "system_prompt": "Верни строго JSON без текста вокруг: {\"ok\": true}",
+    "data": {"ping": "pong"}
+  }
+}

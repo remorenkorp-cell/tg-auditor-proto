@@ -1,0 +1,13 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY pyproject.toml README.md /app/
+RUN pip install --no-cache-dir poetry \
+    && poetry config virtualenvs.create false \
+    && poetry install --no-root --no-interaction --no-ansi
+
+COPY apps /app/apps
+COPY core /app/core
+
+CMD ["uvicorn", "apps.relay.main:app", "--host", "0.0.0.0", "--port", "9000"]

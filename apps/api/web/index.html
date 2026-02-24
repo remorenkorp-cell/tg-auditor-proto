@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>tg_auditor_proto</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>tg_auditor_proto</h1>
+
+      <section class="card">
+        <h2>Вход через QR</h2>
+        <p class="note">
+          Telegram → Настройки → Устройства → Подключить устройство → Сканировать QR
+        </p>
+        <div class="row center">
+          <button id="qrStartBtn">Получить QR</button>
+          <button id="logoutBtn" disabled>Выйти</button>
+        </div>
+        <div class="qr-wrap">
+          <img id="qrImg" alt="QR" />
+        </div>
+        <div class="password-block hidden" id="passwordBlock">
+          <label>
+            2FA пароль
+            <input id="qrPassword" type="password" placeholder="Введите облачный пароль" />
+          </label>
+          <button id="qrPasswordBtn" disabled>Подтвердить</button>
+          <div class="hint" id="passwordHint"></div>
+        </div>
+        <div class="status">Статус: <span id="authStatus">Не авторизован</span></div>
+      </section>
+
+      <section class="card">
+        <h2>Анализ канала</h2>
+        <div class="row">
+          <label>
+            Канал
+            <input id="channel" type="text" placeholder="t.me/username" />
+          </label>
+          <label>
+            Limit
+            <input id="limit" type="number" min="1" max="200" value="50" />
+          </label>
+          <button id="analyzeBtn">Analyze</button>
+        </div>
+        <div class="status" id="status"></div>
+      </section>
+
+      <section class="card">
+        <h2>Результат</h2>
+        <div id="result"></div>
+        <button id="toggleRawBtn" class="link-button">Показать сырой JSON</button>
+        <pre id="rawJson" style="display: none"></pre>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
